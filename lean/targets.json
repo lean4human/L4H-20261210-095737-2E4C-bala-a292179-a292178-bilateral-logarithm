@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-095737-2E4C-bala-a292179-a292178-bilateral-logarithm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all real $x$ and $a$ with $|x|<1$ and $0<|a|<1$, the bilateral series over the nonzero integers converges absolutely and satisfies\n\n$$\n\\sum_{n\\in\\mathbb{Z}\\setminus\\{0\\}}\\frac{(x-a^n)^n}{n}\n= -\\log(1-x).\n$$",
+          "title": "Bala’s two-parameter bilateral logarithm conjecture",
+          "value": "The identity gives a two-sided series for $-\\log(1-x)$ whose sum is independent of the auxiliary parameter $a$. At $x=a=\\tfrac12$, its two tails give the constants in OEIS A292179 and A292178, which add to $\\log 2$."
+        },
+        "zh": {
+          "statement": "对任意满足 $|x|<1$ 和 $0<|a|<1$ 的实数 $x,a$，以下对非零整数求和的双边级数绝对收敛，并满足\n\n$$\n\\sum_{n\\in\\mathbb{Z}\\setminus\\{0\\}}\\frac{(x-a^n)^n}{n}\n= -\\log(1-x).\n$$",
+          "title": "Bala 的双参数双边对数恒等式猜想",
+          "value": "这个恒等式用双边级数表示 $-\\log(1-x)$，而级数的和与辅助参数 $a$ 无关。当 $x=a=\\tfrac12$ 时，正负两尾分别给出 OEIS A292179 和 A292178 的常数，两者之和为 $\\log 2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A292179, COMMENTS, Peter Bala’s comment beginning “Conjecture” and dated 2 March 2025.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala recorded the two-parameter conjecture in OEIS A292178 on 3 November 2024 and restated it in A292179 on 2 March 2025. TrureTuring proves the ordinary real identity with absolute convergence in the third conjunct of its fixed Lean theorem full_event. The theorem also treats the complex series and its regular extension in the parameter at zero.",
+        "revision": "b0f2623b3265837709a357e2829b592089cd5383",
+        "sha256": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3"
+      },
+      "state": "preparing",
+      "target_digest": "2711126ef14e00aa9b8c36a53a3280f493a4a436e9fe1abae68ca22fe5b708d2"
+    }
+  }
 }
