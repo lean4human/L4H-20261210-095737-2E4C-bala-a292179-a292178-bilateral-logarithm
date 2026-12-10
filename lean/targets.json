@@ -24,6 +24,30 @@
           "value": "这个恒等式用双边级数表示 $-\\log(1-x)$，而级数的和与辅助参数 $a$ 无关。当 $x=a=\\tfrac12$ 时，正负两尾分别给出 OEIS A292179 和 A292178 的常数，两者之和为 $\\log 2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero index would give a zero divisor. The zero parameter is outside the ordinary negative-power domain. For negative indices the magnitude of the parameter power exceeds one, so the outer base is nonzero. A positive index allows a zero outer base, and one minus x is positive.",
+        "correspondence": {
+          "conclusion": "The frozen target asserts absolute summability of the terms and an unordered sum equal to minus the real logarithm of one minus x.",
+          "correspondence": "The subtypes carry the nonzero parameter and index conditions. The two implications carry the strict bounds. Summable of the term norms and HasSum give the two requested conclusions.",
+          "definitions": "Each term uses the same signed integer for the two integer exponents and the signed divisor. The frozen manuscript fixes ordinary real powers and the real natural logarithm.",
+          "hypotheses": "Both parameters vary independently over the reals. The strict absolute value bound on x and the punctured strict absolute value bound on a give the ordinary real domain.",
+          "reviewer": "site-review-NN1TAJmLytTYbbuvolQSRrMYHD_XVvoxuKHB8fZqyY0",
+          "scope": "The source leaves the scalar field and the convention for summation implicit. This registration fixes the ordinary real interpretation, makes absolute convergence explicit, and covers the entire resulting real domain.",
+          "source_statement": "Bala’s 2 March 2025 A292179 comment conjectures the nonzero-integer bilateral equality on separate strict unit bounds for x and a. His 3 November 2024 A292178 comment gives the same formula."
+        },
+        "dependencies": "The target imports Mathlib for real and integer arithmetic, integer powers, term norms, Summable, HasSum and Real.log. The fixed TrureTuring proof separately supplies the matching third conjunct through realRaw.",
+        "domains": "The real input x can equal zero. The parameter a is any nonzero real with magnitude less than one. The term family ranges over every nonzero signed integer.",
+        "evidence": {
+          "audit_sha256": "60ec3df93f67c062c26d863be00634c4d340bf24adbc8d382457fed410900098",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a977d30473159177c274c95b9d057ae979333511f7948b7e28966e8fe1e93d01"
+        },
+        "nonvacuity": "The interior choices x equal to zero and a equal to either one half or negative one half satisfy both strict inequalities. The source also gives the admissible diagonal instance with both parameters one half.",
+        "preparer": "site-publication-b0f2623b3265837709a357e2829b592089cd5383",
+        "reviewer": "site-review-NN1TAJmLytTYbbuvolQSRrMYHD_XVvoxuKHB8fZqyY0",
+        "source_sha256": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3",
+        "target_digest": "2711126ef14e00aa9b8c36a53a3280f493a4a436e9fe1abae68ca22fe5b708d2"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "b0f2623b3265837709a357e2829b592089cd5383",
         "sha256": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2711126ef14e00aa9b8c36a53a3280f493a4a436e9fe1abae68ca22fe5b708d2"
     }
   }
