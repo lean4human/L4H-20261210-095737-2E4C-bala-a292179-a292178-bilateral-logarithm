@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all real $x$ and $a$ with $|x|<1$ and $0<|a|<1$",
+      "id": "independent-real-domain",
+      "lean_fragment": "∀ (x : ℝ) (a : {a : ℝ // a ≠ 0}), |x| < 1 → |(a : ℝ)| < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{n\\in\\mathbb{Z}\\setminus\\{0\\}}\\frac{(x-a^n)^n}{n}\n= -\\log(1-x).\n$$",
+      "id": "nonzero-integer-series-term",
+      "lean_fragment": "let b : {n : ℤ // n ≠ 0} → ℝ :=\n      fun n => (x - (a : ℝ) ^ (n : ℤ)) ^ (n : ℤ) / (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the bilateral series over the nonzero integers converges absolutely",
+      "id": "absolute-summability",
+      "lean_fragment": "Summable (fun n => ‖b n‖) ∧ HasSum b (-Real.log (1 - x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{n\\in\\mathbb{Z}\\setminus\\{0\\}}\\frac{(x-a^n)^n}{n}\n= -\\log(1-x).\n$$",
+      "id": "negative-real-log-value",
+      "lean_fragment": "Summable (fun n => ‖b n‖) ∧ HasSum b (-Real.log (1 - x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0f2623b3265837709a357e2829b592089cd5383",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the ordinary real series and asks for both absolute summability and its logarithmic value on the full stated real domain.",
+      "credit": "Peter Bala recorded the two-parameter conjecture in the November 2024 comment on OEIS A292178 and restated it in March 2025 on A292179. The fixed TrureTuring declaration proves the real target as its third conjunct.",
+      "motivation": "Bala’s bilateral identity represents the real logarithm by a sum over both positive and negative indices. The auxiliary parameter varies freely in the punctured unit interval while the sum depends only on the real input.",
+      "statement": "For all real $x$ and $a$ with $|x|<1$ and $0<|a|<1$, the bilateral series over the nonzero integers converges absolutely and satisfies\n\n$$\n\\sum_{n\\in\\mathbb{Z}\\setminus\\{0\\}}\\frac{(x-a^n)^n}{n}\n= -\\log(1-x).\n$$",
+      "title": "Bala’s two-parameter bilateral logarithm conjecture"
+    },
+    "zh": {
+      "contribution": "本题把通常实数意义下的双边级数写成 Lean 命题，要求在所给的完整实数范围内同时证明绝对收敛和实对数求和值。",
+      "credit": "Peter Bala 于 2024 年 11 月在 OEIS A292178 记录此双参数猜想，并于 2025 年 3 月在 OEIS A292179 重述。固定的 TrureTuring 声明在第三个合取项中给出实数命题的证明。",
+      "motivation": "Bala 的双边恒等式用正负整数指标的级数表示实自然对数。辅助参数可在去掉零的实开区间内独立变化，级数的和只取决于自变量。",
+      "statement": "对任意满足 $|x|<1$ 和 $0<|a|<1$ 的实数 $x,a$，以下对非零整数求和的双边级数绝对收敛，并满足\n\n$$\n\\sum_{n\\in\\mathbb{Z}\\setminus\\{0\\}}\\frac{(x-a^n)^n}{n}\n= -\\log(1-x).\n$$",
+      "title": "Bala 的双参数双边对数恒等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095737-2E4C-bala-a292179-a292178-bilateral-logarithm",
+  "review_scope": {
+    "boundary_cases": "The zero index would give a zero divisor. The zero parameter is outside the ordinary negative-power domain. For negative indices the magnitude of the parameter power exceeds one, so the outer base is nonzero. A positive index allows a zero outer base, and one minus x is positive.",
+    "correspondence": {
+      "conclusion": "The frozen target asserts absolute summability of the terms and an unordered sum equal to minus the real logarithm of one minus x.",
+      "correspondence": "The subtypes carry the nonzero parameter and index conditions. The two implications carry the strict bounds. Summable of the term norms and HasSum give the two requested conclusions.",
+      "definitions": "Each term uses the same signed integer for the two integer exponents and the signed divisor. The frozen manuscript fixes ordinary real powers and the real natural logarithm.",
+      "hypotheses": "Both parameters vary independently over the reals. The strict absolute value bound on x and the punctured strict absolute value bound on a give the ordinary real domain.",
+      "reviewer": "site-review-NN1TAJmLytTYbbuvolQSRrMYHD_XVvoxuKHB8fZqyY0",
+      "scope": "The source leaves the scalar field and the convention for summation implicit. This registration fixes the ordinary real interpretation, makes absolute convergence explicit, and covers the entire resulting real domain.",
+      "source_statement": "Bala’s 2 March 2025 A292179 comment conjectures the nonzero-integer bilateral equality on separate strict unit bounds for x and a. His 3 November 2024 A292178 comment gives the same formula."
+    },
+    "dependencies": "The target imports Mathlib for real and integer arithmetic, integer powers, term norms, Summable, HasSum and Real.log. The fixed TrureTuring proof separately supplies the matching third conjunct through realRaw.",
+    "domains": "The real input x can equal zero. The parameter a is any nonzero real with magnitude less than one. The term family ranges over every nonzero signed integer.",
+    "nonvacuity": "The interior choices x equal to zero and a equal to either one half or negative one half satisfy both strict inequalities. The source also gives the admissible diagonal instance with both parameters one half.",
+    "preparer": "site-publication-b0f2623b3265837709a357e2829b592089cd5383",
+    "reviewer": "site-review-NN1TAJmLytTYbbuvolQSRrMYHD_XVvoxuKHB8fZqyY0",
+    "source_sha256": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3",
+    "target_digest": "2711126ef14e00aa9b8c36a53a3280f493a4a436e9fe1abae68ca22fe5b708d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A292179, COMMENTS, Peter Bala’s comment beginning “Conjecture” and dated 2 March 2025.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala recorded the two-parameter conjecture in OEIS A292178 on 3 November 2024 and restated it in A292179 on 2 March 2025. TrureTuring proves the ordinary real identity with absolute convergence in the third conjunct of its fixed Lean theorem full_event. The theorem also treats the complex series and its regular extension in the parameter at zero.",
+    "revision": "b0f2623b3265837709a357e2829b592089cd5383",
+    "sha256": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3"
+  },
+  "source_digest": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3",
+  "sources": {
+    "README.md": {
+      "sha256": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The ordinary real bilateral series in Bala's OEIS conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (x : ℝ) (a : {a : ℝ // a ≠ 0}), |x| < 1 → |(a : ℝ)| < 1 →\n    let b : {n : ℤ // n ≠ 0} → ℝ :=\n      fun n => (x - (a : ℝ) ^ (n : ℤ)) ^ (n : ℤ) / (n : ℤ)\n    Summable (fun n => ‖b n‖) ∧ HasSum b (-Real.log (1 - x))\n",
+    "state": "preparing",
+    "target_digest": "2711126ef14e00aa9b8c36a53a3280f493a4a436e9fe1abae68ca22fe5b708d2"
+  },
+  "target_id": "proposition"
+}

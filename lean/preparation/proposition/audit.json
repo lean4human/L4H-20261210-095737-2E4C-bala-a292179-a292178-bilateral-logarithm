@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both signs of a and x are allowed. Zero x is an interior case. The strict inequalities exclude unit magnitude, and the subtype excludes zero a.",
+      "clause": "independent-real-domain",
+      "conclusion": "The domain assumptions govern both absolute summability and the asserted real logarithmic sum for every allowed pair.",
+      "definitions": "The bars denote real absolute values. The subtype of a combines real membership with a proof of nonzeroness.",
+      "dependencies": "Mathlib real absolute value and coercion from the nonzero-real subtype give exactly the two strict tests in the manuscript.",
+      "hypotheses": "The source has the separate strict bounds on x and a. The ordinary real negative powers impose the nonzero condition on a.",
+      "nonvacuity": "For x equal to zero, each of a equal to one half and a equal to negative one half is an admissible parameter.",
+      "quantifiers": "For every real x and independently every nonzero real a, the two bounds imply the claimed conclusions.",
+      "scope_and_credit": "The independent magnitude bounds come from Bala’s two OEIS comments. The explicit real field and puncture describe the ordinary real interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At negative n the magnitude of a to the nth power exceeds one, so the base of the outer reciprocal power is nonzero. Positive n permits a zero base.",
+      "clause": "nonzero-integer-series-term",
+      "conclusion": "Every Lean term b n equals the indexed source fraction, including the divisor sign when n is negative.",
+      "definitions": "The same signed integer indexes a to the nth power and raises the parenthesized difference to the nth power. The real divisor is that signed index.",
+      "dependencies": "The expression uses Mathlib integer exponentiation on real bases and coerces the signed integer divisor into the reals.",
+      "hypotheses": "The index subtype gives a nonzero denominator, and the parameter subtype makes every negative power of a an ordinary reciprocal power.",
+      "nonvacuity": "Both one and negative one are valid indices. With x and a each one half, the term at one is zero and the term at negative one is two thirds.",
+      "quantifiers": "For each admissible pair the family b is defined at every integer index other than zero, positive and negative alike.",
+      "scope_and_credit": "Bala’s original bilateral numerator and denominator are preserved over the whole ordinary real domain. TrureTuring names the same term realRaw.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absolute summability covers every positive and negative index and gives convergence independent of the order of finite partial sums.",
+      "clause": "absolute-summability",
+      "conclusion": "The first conjunct requires the absolute convergence stated in the frozen manuscript for the entire bilateral family.",
+      "definitions": "In the real codomain the term norm is its absolute value. Summable of the norms expresses absolute convergence on the integer subtype.",
+      "dependencies": "Mathlib summability and the real norm express the requirement. The first part of the upstream real conjunct supplies the proof.",
+      "hypotheses": "The same domain assumptions define both tails. The statement imposes no additional relation between the parameters or any sign restriction.",
+      "nonvacuity": "The admissible half-parameter example has two infinite tails, including a nonzero negative-index term at index negative one.",
+      "quantifiers": "For each x and a obeying the independent strict bounds, the norm family is summable over all nonzero integers.",
+      "scope_and_credit": "The OEIS equality uses bilateral sum notation. The manuscript makes absolute convergence explicit, and TrureTuring establishes it on the full real domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithm argument is strictly positive on the entire allowed x interval. At x equal to zero the required value is zero.",
+      "clause": "negative-real-log-value",
+      "conclusion": "The second conjunct asserts the positive proof direction for the equality in Bala’s comment. The overall minus sign is outside the logarithm.",
+      "definitions": "HasSum concerns the family b over all nonzero integers. Its specified value applies the real natural logarithm to one minus x and then negates it.",
+      "dependencies": "Mathlib HasSum and Real.log give the precise sum predicate and value. The upstream real conjunct uses those same constants.",
+      "hypotheses": "The bound on x implies one minus x is positive. The ordinary real series uses the same nonzero a condition and strict bounds as the first conjunct.",
+      "nonvacuity": "At the source’s admissible choice of x and a both equal to one half, the claimed total reduces to the natural logarithm of two.",
+      "quantifiers": "The same pairwise universal real quantifiers govern the sum value for every input x and every admissible auxiliary parameter a.",
+      "scope_and_credit": "Peter Bala is credited for the identity. The chosen value is the ordinary real logarithm and the fixed TrureTuring theorem certifies the full registered real scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a977d30473159177c274c95b9d057ae979333511f7948b7e28966e8fe1e93d01",
+  "repository": "lean4human/L4H-20261210-095737-2E4C-bala-a292179-a292178-bilateral-logarithm",
+  "reviewer_operation": "site-review-NN1TAJmLytTYbbuvolQSRrMYHD_XVvoxuKHB8fZqyY0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 2 March 2025 A292179 COMMENTS line gives a single bilateral identity with two separate magnitude bounds. The archived 3 November 2024 A292178 wording gives the same index set, summand, strict bounds and logarithmic value. The frozen README fixes ordinary real arithmetic, makes the necessary nonzero parameter restriction explicit and requires absolute convergence as well as the equality. The four anchored clauses cover both quantifiers, the full domain, all signed nonzero indices, the term, convergence and value. A292179’s adjacent diagonal identity, tail formulas and numerical example are specializations or contextual facts. The complex statements and regular extension belong to the fixed upstream theorem.",
+  "source_digest": "557a3cdd38a92c7e7683f15a88c8bf6d9fbb892f2fc5ac9d4d0164075be992f3",
+  "target_id": "proposition"
+}
